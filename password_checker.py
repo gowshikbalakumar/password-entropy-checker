@@ -2,22 +2,15 @@ import math
 import re
 
 def calculate_entropy(password):
-    """
-    Calculates the Shannon entropy of a password.
-    Entropy measures the unpredictability of the password.
-    """
     if not password:
         return 0
     
-    # Define the character set size based on characters used
     character_set = 0
     if re.search(r'[a-z]', password): character_set += 26
     if re.search(r'[A-Z]', password): character_set += 26
     if re.search(r'[0-9]', password): character_set += 10
     if re.search(r'[^a-zA-Z0-9]', password): character_set += 32
     
-    # Formula: E = L * log2(R)
-    # L = Password Length, R = Character Pool Size
     entropy = len(password) * math.log2(character_set)
     return entropy
 
